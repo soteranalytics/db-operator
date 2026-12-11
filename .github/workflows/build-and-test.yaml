@@ -15,7 +15,7 @@ env:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - uses: actions/checkout@v7
       - uses: go-task/setup-task@v2
@@ -27,7 +27,7 @@ jobs:
         run: task golang:lint
 
   unit-test:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: lint
     steps:
       - uses: actions/checkout@v7
@@ -40,7 +40,7 @@ jobs:
         run: task test:unit
 
   kubernetes-tests:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: lint
     steps:
       - uses: actions/checkout@v7
@@ -60,7 +60,7 @@ jobs:
         run: task test:kubernetes
 
   mysql-test:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: lint
     env:
       MARIADB_INSTALL: "true"
@@ -94,7 +94,7 @@ jobs:
       - run: task test:mysql
 
   clickhouse-test:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: lint
     env:
       CERT_MANAGER_INSTALL: "false"
@@ -127,7 +127,7 @@ jobs:
       - run: task test:clickhouse
 
   postgres-test:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: lint
     strategy:
       matrix:
@@ -158,7 +158,7 @@ jobs:
       - run: task test:postgres
 
   controllers-test:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     needs: lint
     steps:
       - uses: actions/checkout@v7
